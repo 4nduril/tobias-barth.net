@@ -10,6 +10,12 @@ module.exports = withPlausibleProxy()({
     // Next 16 rejects query strings on local image URLs unless allowed here.
     localPatterns: [{ pathname: '**' }],
   },
+  // Next 16 `next dev` would otherwise create/update a managed AGENTS.md in the
+  // project root; keep the checkout clean as it was on Next 15.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   webpack: function (config) {
     config.module.rules.push({
       test: /\.md$/,
